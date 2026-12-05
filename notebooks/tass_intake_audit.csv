@@ -1,0 +1,6 @@
+Step,Rows,Unique_Funds,Columns,Rows_Dropped,Funds_Dropped
+Raw WRDS intake,1154412,16600,110,0,0
+Reduce to selected intake columns,1154412,16600,27,0,0
+Keep USD-denominated funds,499897,7444,27,-654515,-9156
+Keep monthly + blank TrackingFrequency,498657,7417,27,-1240,-27
+Final clean intake panel,498657,7417,27,0,0

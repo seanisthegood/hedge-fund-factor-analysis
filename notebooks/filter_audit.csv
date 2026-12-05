@@ -1,0 +1,10 @@
+step,before,removed,remaining,products,products_removed
+Raw export,1154412,0,1154412,16600,0
+USD denomination,1154412,654515,499897,7444,9156
+Explicitly monthly,499897,162324,337573,5356,2088
+Valid product ID,337573,0,337573,5356,0
+Valid reporting date,337573,0,337573,5356,0
+Finite reported return,337573,0,337573,5356,0
+Remove exact source-field repeats,337573,0,337573,5356,0
+Set aside conflicting product-months,337573,0,337573,5356,0
+Set aside returns below -100%,337573,0,337573,5356,0

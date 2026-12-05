@@ -1,0 +1,21 @@
+{
+  "source_file": "tass_raw_export.csv",
+  "source_sha256": "b1e8e8a4c7f36eb65dac8d69045ce99986ef736ba0a24050ec3ef8166adc07d6",
+  "currency": "USD",
+  "input_return_unit": "percent",
+  "output_return_unit": "decimal",
+  "return_units_verified_against_nav": true,
+  "nav_validation_pairs": 21448,
+  "nav_validation_match_rate": 0.999207385303991,
+  "reporting_frequency_filter": "Explicitly monthly only",
+  "category_allowlist": null,
+  "gross_net_allowlist": null,
+  "tracking_frequency_allowlist": [
+    "Monthly"
+  ],
+  "conflicting_rows_set_aside": 0,
+  "below_minus_100_rows_set_aside": 0,
+  "rows": 337573,
+  "products": 5356,
+  "created_utc": "2026-11-27T16:36:08.522718+00:00"
+}
