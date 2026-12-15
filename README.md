@@ -60,9 +60,11 @@ This saves a new cleaned fund file. The raw-data folder is ignored by Git.
 
 ## Rebuilding factors
 
-The original FF3/FF5 ZIP files are included in `data/factors/raw/`. The standard-factor preparation notebook rebuilds them and saves comparison copies in `data/factors/rebuilt/`.
+The FF3/FF5 source ZIP files from the September 2026 release are included in `data/factors/raw/`. The standard-factor preparation notebook rebuilds them and saves comparison copies in `data/factors/rebuilt/`.
 
-The other source notebooks show how market factors were collected and calculated. Fresh downloads can differ from the saved inputs, and not every original raw download is archived. The two USD preparation versions also differ slightly. **Use the included processed files to reproduce the submitted analysis.** See the [data-source notes](docs/DATA_PIPELINE.md) for details.
+The other source notebooks show how market factors were collected and calculated. Fresh downloads can differ from the saved inputs, and not every original raw download is archived. **Use the included processed files to reproduce the submitted analysis.**
+
+For USD, the earlier notebook takes the last daily closing price each month; David's research notebook downloads monthly prices directly. The saved regression data agree with the earlier version in the checks performed. David's saved output differs in three month-end levels (May 2010, March 2018, and May 2021) and six monthly returns. The exact reason is unconfirmed without the original raw download.
 
 ## Main finding
 

@@ -9,6 +9,6 @@ These two original Colab notebooks preserve the preparation code for the market 
 
 The notebooks overlap, but preserve different source versions. Neither replaces the final CSVs used in the paper. Original cells and saved outputs are retained, including Colab paths and earlier exploratory sections. Fresh downloads may differ from the saved data.
 
-For Fama-French preparation, use [prepare_standard_factors.ipynb](../prepare_standard_factors.ipynb). The final analysis is [Regression_Notebook.ipynb](../Regression_Notebook.ipynb). See the [input map](../../docs/DATA_PIPELINE.md) for each regression input's source.
+For Fama-French preparation, use [prepare_standard_factors.ipynb](../prepare_standard_factors.ipynb). The final analysis is [Regression_Notebook.ipynb](../Regression_Notebook.ipynb). See the [main README](../../README.md#where-did-the-inputs-come-from) for each regression input's source.
 
-The newer research notebook's USD output differs from the final CSV in three index levels and six associated returns. The exact cause is unconfirmed because the original daily USD download is not archived. The regression continues to use the unchanged repo CSV. The source IDs and original-file hashes are recorded in `source_manifest.json`; the saved-output comparison is in `source_output_trace.json`.
+The newer research notebook's USD output differs from the final CSV in three index levels and six associated returns. The exact cause is unconfirmed because the original daily USD download is not archived. The regression continues to use the unchanged repo CSV.
