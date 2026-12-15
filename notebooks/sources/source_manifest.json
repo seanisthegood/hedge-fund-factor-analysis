@@ -1,0 +1,14 @@
+[
+  {
+    "repo_file": "notebooks/sources/ECO_3630_Project_Research.ipynb",
+    "drive_file_id": "1WwMIQLwKOmEba7uukvnD3TH3e6wXeudn",
+    "source_sha256": "fe9399c8308780fe7193dc7bb1f7108fe1f0674806dc3fd1c250ff92b3c74ee7",
+    "policy": "Original source snapshot, including saved outputs. Not the final analysis."
+  },
+  {
+    "repo_file": "notebooks/sources/factor_data_preparation.ipynb",
+    "drive_file_id": "1Vsu5d3rQ7WVPRU2rQfTAKlLNmYASZips",
+    "source_sha256": "7300af3ad2c9f64c2efdd196f8e18497ca03ac4a9c6f444eb6e1e426e04aef2d",
+    "policy": "Original source snapshot, including saved outputs. Not the final analysis."
+  }
+]

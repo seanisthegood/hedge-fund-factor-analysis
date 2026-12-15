@@ -1,84 +1,75 @@
 # Hedge Fund Factor Analysis
 
-An undergraduate research project for **ECO 3630** examining how estimated hedge fund alpha changes under different factor models. The analysis compares CAPM, the Fama–French three- and five-factor models, and a project-specific six-factor model. It also compares investment strategies and Live versus Graveyard products.
+An undergraduate project for **ECO 3630** studying how hedge fund alpha changes across CAPM, Fama–French three-factor (FF3), Fama–French five-factor (FF5), and a six-factor model. Alpha is the part of a fund's average return left unexplained by a model.
 
-## Main findings
+## Rerun the final analysis
 
-The current notebook compares **6,553 products** using the same monthly observations within each product across all four models.
+**All data needed for the final regression notebook are included in this repo.** You do not need Google Drive or Colab to run it.
 
-- Moving from CAPM to FF5 increases the median within-product alpha by **0.040 percentage points per month**. Alpha declines for **33.1%** of products.
-- Median adjusted R² increases, indicating that FF5 explains more variation in returns after accounting for its additional factors.
-- The median CAPM-to-FF5 alpha change is **+0.025 percentage points** for Live products and **+0.046 percentage points** for Graveyard products.
+1. Download or clone this repo.
+2. Open a terminal in the main project folder and run:
 
-Better model fit does not necessarily mean lower alpha. These are changes in estimates fitted to the same historical returns, not changes in the returns investors actually earned. Results reflect the current data and sample settings and may change when the analysis is rerun with different inputs.
+   ```powershell
+   python -m pip install -r requirements.txt
+   jupyter notebook
+   ```
 
-## Repository guide
+3. Open [notebooks/Regression_Notebook.ipynb](notebooks/Regression_Notebook.ipynb).
+4. Choose **Kernel → Restart Kernel and Run All Cells** (or the equivalent Run All option in your Jupyter version).
 
-| File or folder | Contents |
+This reruns the models, tables, charts, and model comparisons used in the paper and presentation. Each model uses the same months for each fund, with at least 12 matched monthly observations.
+
+## What is in each notebook?
+
+| Notebook | What it does |
 | --- | --- |
-| [`notebooks/hedge_fund_intake_eda.ipynb`](notebooks/hedge_fund_intake_eda.ipynb) | Data intake, cleaning, exploratory charts, and sample filtering |
-| [`notebooks/Regression_Notebook.ipynb`](notebooks/Regression_Notebook.ipynb) | Model estimates, consistent model evaluations, and final alpha comparisons |
-| `data/hedge_funds/processed/` | Cleaned fund panel used by the regression notebook |
-| `data/factors/processed/` | Monthly factor CSV files |
-| [`Images/`](Images/) | Selected project figures |
-| [`Hedge Funds Explained.pptx`](Hedge%20Funds%20Explained.pptx) | Project presentation |
+| [Regression_Notebook.ipynb](notebooks/Regression_Notebook.ipynb) | Final models, results, and comparisons |
+| [hedge_fund_intake_eda.ipynb](notebooks/hedge_fund_intake_eda.ipynb) | Cleans the raw fund data and explores the sample |
+| [prepare_standard_factors.ipynb](notebooks/prepare_standard_factors.ipynb) | Reads saved Kenneth French ZIP files to rebuild FF3 and FF5 |
+| [factor_data_preparation.ipynb](notebooks/sources/factor_data_preparation.ipynb) | Original market-factor preparation, including the earlier daily-price USD method |
+| [ECO_3630_Project_Research.ipynb](notebooks/sources/ECO_3630_Project_Research.ipynb) | Later market-factor research and preparation |
 
-## Data
+The last two notebooks preserve the original source work. They overlap and include earlier exploratory sections and Colab paths. Use the regression notebook above to rerun the final analysis.
 
-The fund data come from the **Lipper/TASS hedge fund database accessed through WRDS**. The intake notebook examines USD-denominated observations, reporting frequency, missing data, fund characteristics, and Live/Graveyard status.
+## Where did the inputs come from?
 
-The original raw export is too large for this repository and is stored separately. A clone alone is therefore not sufficient to reproduce the raw-data intake. Users reproducing that stage need their own access to the source export and the corresponding product/company lookup file.
+The regression reads the following eight files. The cleaned fund file is in `data/hedge_funds/processed/`; the seven factor files are in `data/factors/processed/`.
 
-To run the regression analysis directly, the following files must be present locally:
-
-```text
-data/
-├── hedge_funds/
-│   └── processed/
-│       └── tass_usd_monthly_clean.parquet
-└── factors/
-    └── processed/
-        ├── ff3_monthly.csv
-        ├── ff5_monthly.csv
-        ├── sp500_monthly_total_returns.csv
-        ├── synthetic_credit_factor_monthly.csv
-        ├── aaa_synthetic_monthly_bond_returns.csv
-        ├── USD_Factor_Monthly_2009_2026.csv
-        └── VIX_Factor_Monthly_2009_2026.csv
-```
-
-These paths describe files needed on your computer; they do not imply that every dataset is distributed through GitHub.
-
-## Running the notebooks
-
-Use a Python environment with Jupyter, pandas, NumPy, Matplotlib, seaborn, statsmodels, and a Parquet reader such as pyarrow. For example:
-
-```powershell
-python -m pip install notebook pandas numpy matplotlib seaborn statsmodels pyarrow
-jupyter notebook
-```
-
-Run these commands from the repository's main folder. Open `notebooks/Regression_Notebook.ipynb` and run its cells in order. Its paths work when Jupyter starts in either the repository's main folder or its `notebooks/` folder. The cleaned Parquet file lets you run the regression notebook without rerunning the raw-data intake.
-
-**Reproducing the EDA:** its current setup cell uses Google Colab and mounts Google Drive. It expects the raw export at `MyDrive/Hedge Fund Research/raw_data/hedge_funds/lipper_raw_export.csv` and the lookup file in the same folder. It writes the cleaned panel to `MyDrive/Hedge Fund Research/processed_data/hedge_funds/`. Copy that cleaned Parquet file into the local location shown above before running the local regression notebook. To use the EDA locally instead, adapt its setup cell to your local raw-data and output folders and remove the Colab-specific mount.
-
-## Models and comparisons
-
-| Model | Explanatory factors |
+| Input file | Source |
 | --- | --- |
-| CAPM | Fama–French market excess return |
-| FF3 | Market excess return, size (SMB), and value (HML) |
-| FF5 | Market excess return, size, value, profitability (RMW), and investment (CMA) |
-| Six-factor | S&P 500 excess return, synthetic credit and bond returns, USD return, change in VIX, and SMB |
+| `tass_usd_monthly_clean.parquet` | Lipper/TASS hedge fund data accessed through WRDS, cleaned in the intake/EDA notebook |
+| `ff3_monthly.csv` | Kenneth French Data Library: market, size, value, and risk-free rate; also supplies the CAPM inputs |
+| `ff5_monthly.csv` | Kenneth French Data Library: market, size, value, profitability, investment, and risk-free rate |
+| `sp500_monthly_total_returns.csv` | Yahoo Finance S&P 500 Total Return Index, ticker `^SP500TR` |
+| `USD_Factor_Monthly_2009_2026.csv` | Yahoo Finance U.S. Dollar Index, ticker `DX-Y.NYB`, converted to monthly returns |
+| `VIX_Factor_Monthly_2009_2026.csv` | FRED `VIXCLS`; change in the month-end VIX level |
+| `aaa_synthetic_monthly_bond_returns.csv` | Estimated bond returns calculated from FRED Aaa corporate yields (`DAAA`), assuming duration 7 |
+| `synthetic_credit_factor_monthly.csv` | Estimated Baa corporate return minus estimated Treasury return, using FRED `DBAA` and `DGS20`, assuming duration 12 |
 
-All models explain **fund return minus the risk-free rate**. Fund returns and monthly alpha are measured in percentage points. Saved decimal return factors are converted to the same units; the change in VIX remains in index points.
+The market-factor calculations are in the two source notebooks listed above. The small product/company lookup used by the EDA is included in `data/hedge_funds/reference/`.
 
-The regressions require at least **12 complete monthly observations**. All four models use a common matched sample, and products with an unidentified regression are excluded from every model. This makes within-product alpha comparisons consistent. The six-factor model uses a different exposure set rather than simply adding a sixth factor to FF5. The saved FF3 and FF5 factor series also need not be identical.
+## Optional: rebuild the fund cleaning and EDA
 
-Each model receives overall summaries, strategy charts, Live/Graveyard comparisons, and nominal coefficient-significance summaries. The final Results section compares paired alpha changes, adjusted R², strategy and status patterns, and observed return-history length.
+You only need the large raw CSV if you want to repeat the cleaning and EDA:
 
-## Interpretation and limitations
+1. [Download the raw CSV from Google Drive](https://drive.google.com/file/d/1DfaABs-RFspQhD783IvtU_pG7JGB_Frl/view) (about 447 MB).
+2. Create `data/hedge_funds/raw/` and save it there as `lipper_raw_export.csv`.
+3. Open `notebooks/hedge_fund_intake_eda.ipynb` and run its cells in order.
 
-The estimates describe historical associations, not proof of manager skill or future performance. Twelve observations are a short history, especially for six-factor estimates. Conventional OLS p-values do not address serial correlation, heteroskedasticity, or multiple testing.
+This saves a new cleaned fund file. The raw-data folder is ignored by Git.
 
-Including Graveyard products improves coverage of non-survivors but does not eliminate reporting selection, backfill, or dependence among share classes. Product counts should not be interpreted as counts of independent investment portfolios. Latest strategy labels may differ from historical classifications. Extreme returns are retained, and the synthetic bond and credit factors are approximations. The common sample improves comparability at the cost of excluding observations with incomplete factor coverage.
+## Rebuilding factors
+
+The original FF3/FF5 ZIP files are included in `data/factors/raw/`. The standard-factor preparation notebook rebuilds them and saves comparison copies in `data/factors/rebuilt/`.
+
+The other source notebooks show how market factors were collected and calculated. Fresh downloads can differ from the saved inputs, and not every original raw download is archived. The two USD preparation versions also differ slightly. **Use the included processed files to reproduce the submitted analysis.** See the [data-source notes](docs/DATA_PIPELINE.md) for details.
+
+## Main finding
+
+Across 6,553 matched products, moving from CAPM to FF5 increases the median fund-level alpha by **0.040 percentage points per month**, while alpha falls for **33.1%** of products. FF5 improves the typical model fit, but adding factors does not automatically reduce alpha.
+
+Live products have higher median alpha than Graveyard products in all four models. Under FF5, median monthly alpha is **0.165% for Live products** versus **0.004% for Graveyard products**. This describes the sample; it does not show that remaining active causes higher alpha.
+
+These are historical estimates, not proof of manager skill or future returns. The regression notebook discusses the limitations.
+
+The paper is [ECO 3630.pdf](ECO%203630.pdf), the presentation is [Hedge Funds Explained.pptx](Hedge%20Funds%20Explained.pptx), and selected figures are in [Images/](Images/).

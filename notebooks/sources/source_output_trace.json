@@ -1,0 +1,126 @@
+[
+  {
+    "file": "sp500_monthly_total_returns.csv",
+    "source_notebook": "ECO 3630 Project Research.ipynb",
+    "source_cell_index": 1,
+    "rows_in_repo": 202,
+    "source_saved_rows": 203,
+    "compared_values": 404,
+    "missing_dates": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "comparison": "Agreement within the precision displayed in the saved notebook output, not byte identity or archived raw-source verification."
+  },
+  {
+    "file": "USD_Factor_Monthly_2009_2026.csv",
+    "source_notebook": "ECO 3630 Project Research.ipynb",
+    "source_cell_index": 3,
+    "rows_in_repo": 214,
+    "source_saved_rows": 215,
+    "compared_values": 428,
+    "missing_dates": [],
+    "mismatch_count": 9,
+    "mismatches": [
+      {
+        "date": "2010-05-31",
+        "column": "USD_Index",
+        "saved": "86.589996",
+        "repo": "86.4800033569336",
+        "difference": 0.10999264306640555
+      },
+      {
+        "date": "2010-05-31",
+        "column": "USD_Return",
+        "saved": "0.057652",
+        "repo": "0.056308787781786496",
+        "difference": 0.0013432122182135062
+      },
+      {
+        "date": "2010-06-30",
+        "column": "USD_Return",
+        "saved": "-0.006583",
+        "repo": "-0.005319226364603358",
+        "difference": 0.0012637736353966426
+      },
+      {
+        "date": "2018-03-31",
+        "column": "USD_Index",
+        "saved": "89.970001",
+        "repo": "90.1500015258789",
+        "difference": 0.1800005258789099
+      },
+      {
+        "date": "2018-03-31",
+        "column": "USD_Return",
+        "saved": "-0.007063",
+        "repo": "-0.005076692212494072",
+        "difference": 0.001986307787505928
+      },
+      {
+        "date": "2018-04-30",
+        "column": "USD_Return",
+        "saved": "0.020785",
+        "repo": "0.018746475689482622",
+        "difference": 0.002038524310517379
+      },
+      {
+        "date": "2021-05-31",
+        "column": "USD_Index",
+        "saved": "89.839996",
+        "repo": "90.02999877929688",
+        "difference": 0.1900027792968757
+      },
+      {
+        "date": "2021-05-31",
+        "column": "USD_Return",
+        "saved": "-0.015776",
+        "repo": "-0.01369412814106552",
+        "difference": 0.002081871858934478
+      },
+      {
+        "date": "2021-06-30",
+        "column": "USD_Return",
+        "saved": "0.028940",
+        "repo": "0.026768895865669773",
+        "difference": 0.0021711041343302276
+      }
+    ],
+    "comparison": "Agreement within the precision displayed in the saved notebook output, not byte identity or archived raw-source verification."
+  },
+  {
+    "file": "VIX_Factor_Monthly_2009_2026.csv",
+    "source_notebook": "ECO 3630 Project Research.ipynb",
+    "source_cell_index": 5,
+    "rows_in_repo": 214,
+    "source_saved_rows": 215,
+    "compared_values": 428,
+    "missing_dates": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "comparison": "Agreement within the precision displayed in the saved notebook output, not byte identity or archived raw-source verification."
+  },
+  {
+    "file": "aaa_synthetic_monthly_bond_returns.csv",
+    "source_notebook": "ECO 3630 Project Research.ipynb",
+    "source_cell_index": 9,
+    "rows_in_repo": 214,
+    "source_saved_rows": 215,
+    "compared_values": 428,
+    "missing_dates": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "comparison": "Agreement within the precision displayed in the saved notebook output, not byte identity or archived raw-source verification."
+  },
+  {
+    "file": "synthetic_credit_factor_monthly.csv",
+    "source_notebook": "ECO 3630 Project Research.ipynb",
+    "source_cell_index": 11,
+    "rows_in_repo": 214,
+    "source_saved_rows": 215,
+    "compared_values": 642,
+    "missing_dates": [],
+    "mismatch_count": 0,
+    "mismatches": [],
+    "comparison": "Agreement within the precision displayed in the saved notebook output, not byte identity or archived raw-source verification."
+  }
+]

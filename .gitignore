@@ -1,0 +1,9 @@
+
+
+# Local editor files, raw fund data, and optional rebuilds
+.ipynb_checkpoints/
+anaconda_projects/
+desktop.ini
+*_before_unification_*.ipynb
+data/hedge_funds/raw/
+data/factors/rebuilt/
